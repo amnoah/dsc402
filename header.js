@@ -26,6 +26,8 @@ class MainHeader extends HTMLElement {
                                     <li><a class="dropdown-item" href="/dsc402/visualizations/basiccharts">1. Basic Chart</a></li>
                                     <li><a class="dropdown-item" href="/dsc402/visualizations/problematicvis">2. Problematic Visualization</a></li>
                                     <li><a class="dropdown-item" href="/dsc402/visualizations/liarliar">3. Liar Liar</a></li>
+                                    <li><a class="dropdown-item" href="/dsc402/visualizations/tutorial">4. Tutorial
+                                    </a></li>
                                 </ul>
                             </li>
 

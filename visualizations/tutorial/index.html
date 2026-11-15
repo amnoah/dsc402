@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Load general metadata into the site. -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flourish Geospatial Tutorial</title>
+</head>
+
+<!-- Import our formatting scripts. -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1/dist/js/bootstrap.min.js"></script>
+
+<!-- Bootstrap core CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1/dist/css/bootstrap.min.css" rel="stylesheet"  crossorigin="anonymous">
+
+<!-- Prepare the navigation bar. -->
+<header>
+    <script src="/dsc402/header.js" defer></script>
+    <main-header></main-header>
+</header>
+
+<!-- Prepare the main page. -->
+<main>
+    <section class="py-5 container">
+        <!-- To begin, all of our content at the top will be centered. -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <header class="mb-5">
+                    <h1 class="text-center display-5">Project 4: Flourish Geospatial Tutorial</h1>
+
+                    <p></p>
+
+                    <p class="text">
+                        Hi all! Today I will be sharing the process of creating animated geospatial quantitative
+                        displays via Flourish. Flourish is an incredibly powerful browser-based data visualization tool,
+                        but I thought this topic may be good as it can get very complicated when first getting started.
+                    </p>
+
+                    <p></p>
+
+                    <p class="text">
+                        Firstly, it’s important to break this down into what it actually means:
+                    </p>
+                    <p class="text">
+                        --> 1. Animated. This data visualization will be able to be interacted with to show how the data
+                        we’re visualizing has changed over time. It will have the capability to automatically cycle
+                        through years.
+                    </p>
+                    <p class="text">
+                        --> 2. Geospatial. We’re going to be using one of Flourish’s mapping tools to contextualize the
+                        information we have with geographical locations.
+                    </p>
+                    <p class="text">
+                        --> 3. Quantitative. Our original data is numbers, so we will represent that on our geographical
+                        display via shades of colors.
+                    </p>
+                    <p></p>
+                    <p class="text">
+                        From my understanding, there are no official tutorials showcasing this entire process, and there
+                        exists some third-party answers to specific questions but not the whole process. This tutorial
+                        includes more information on things like why specific areas are not displayed on the map, how to
+                        transform data to fit Flourish's standards, and specific customizations.
+                    </p>
+
+                    <a href="https://flourish.studio/blog/make-your-own-data-driven-maps/"
+                       target="_blank"
+                       rel="noopener"
+                       class="list-group-item list-group-item-action text-center">
+                        <h5 class="mb-1">A link to Flourish's tutorial.</h5>
+                    </a>
+
+                    <p class="text">Enjoy!</p>
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        Step 1: Downloading the data
+                    </h3>
+
+                    <p class="text">
+                        For this example, we will be looking at internet adoption over the years across all of the
+                        world’s countries. We will be using a dataset by OurWorldInData that is linked below. We will
+                        process the data later, but for now just download the CSV.
+                    </p>
+
+                    <a href="https://ourworldindata.org/grapher/share-of-individuals-using-the-internet.zip?v=1&csvType=full&useColumnShortNames=false"
+                       target="_blank"
+                       rel="noopener"
+                       class="list-group-item list-group-item-action text-center">
+                        <h5 class="mb-1">Download Dataset</h5>
+                    </a>
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        Step 2: Sign up!
+                    </h3>
+
+                    <p class="text">
+                        Visit https://app.flourish.studio and sign up for an account.
+                    </p>
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        Step 3: Creating a project
+                    </h3>
+
+                    <p class="text">
+                        Once you have made an account, navigate to the projects home page
+                        (https://app.flourish.studio/projects). In the top left corner, you will see two options: “New
+                        Visualization” and “New Story”.
+                    </p>
+                    <p class="text">
+                        --> Visualizations are data visualizations based on data. These are things like charts, graphs,
+                        and geographical displays.
+                    </p>
+                    <p class="text">
+                        --> Stories are collections of visualizations placed together onto one page. These are made up
+                        of multiple existing visualizations.
+                    </p>
+                    <p class="text">
+                        As such, we will select “New Visualization”.
+                    </p>
+
+                    <img
+                            src="Tutorial1.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        We will use a template, specifically the template Projection Map -> World (UN regions).
+                    </p>
+
+                    <p class="text">
+                        This template has data already in it which we will be getting rid of, but contains useful border
+                        and mapping information built in. With the blank map we would need to provide this ourselves, so
+                        this makes the process easier.
+                    </p>
+
+                    <img
+                            src="Tutorial2.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        Step 3: Preparing our data
+                    </h3>
+
+                    <p class="text">
+                        One thing to note is the difference between wide format and long format spreadsheet formatting.
+                    </p>
+
+                    <p class="text">
+                        Wide format emphasizes fitting a category into one row and one row only. In this case, it would
+                        look like this:
+                    </p>
+
+                    <img
+                            src="Tutorial3.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        In contrast, long format creates a new row for every new piece of data. For example:
+                    </p>
+
+                    <img
+                            src="Tutorial4.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Flourish expects data to be entered in wide format, while OurWorldInData released their data in
+                        long format. Thus, we’re going to have to transform our data to make it usable in Flourish.
+                    </p>
+
+                    <p class="text">
+                        We’re going to make use of Microsoft Excel and its Pivot Chart feature for this. The Pivot Chart
+                        is a tool that makes your data become semi-responsive, allowing Excel to more automatically
+                        format it. We will be using this feature to shift the location of our data.
+                    </p>
+
+                    <p class="text">
+                        Open the data csv file in Excel. Select all data (my recommendation would be to use the scroll
+                        bar to get down to the bottom right corner, click it, use the scroll bar to return to the top,
+                        hold shift, and click the top left corner). On the top of the screen, click Insert, then select
+                        Pivot Chart.
+                    </p>
+
+                    <img
+                            src="Tutorial5.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Click OK with the default values that popped up.
+                    </p>
+
+                    <img
+                            src="Tutorial6.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        On the right hand side of your screen, you should see a menu titled PivotChart Fields appear. We
+                        will be using this to format the data.
+                    </p>
+
+                    <p class="text">
+                        Drag Entity to the Axis box, Year to Legend, and Share of the population to Values. This process
+                        is mapping where each one of these aspects should be located. We’re essentially saying Entity
+                        (the county) should be vertical, Year should be horizontal, and Share of the population should
+                        the contents of our table.
+                    </p>
+
+                    <img
+                            src="Tutorial7.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Your screen should now look like this.
+                    </p>
+
+                    <img
+                            src="Tutorial8.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Right click anywhere within the Pivot Table and select Pivot Table Options.
+                    </p>
+
+                    <img
+                            src="Tutorial9.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Go to Totals and Filters, and disable all Grand Totals
+                    </p>
+
+                    <img
+                            src="Tutorial10.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Hit OK in the menu, and then save your CSV file.
+                    </p>
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        Step 5: Importing our data
+                    </h3>
+
+                    <p class="text">
+                        Back in Flourish, we’re going to go to Data and select Upload data. Select the csv you just
+                        prepared, and accept the automatic processing by Flourish.
+                    </p>
+
+                    <img
+                            src="Tutorial11.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        One thing to note is that Pivot Table left us with two header rows - which does not appear to be
+                        compatible with Flourish. We will right click on the top row’s index (1) on the left hand side
+                        and select remove row.
+                    </p>
+
+                    <img
+                            src="Tutorial12.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Lastly, we need to properly identify our data. Flourish has a few different categories we will
+                        need to investigate:
+                    </p>
+
+                    <p class="text">
+                        ID: This is the name of the country, corresponding to the border data in our template. We will
+                        set this to column A since that is where our country names are held.
+                    </p>
+
+                    <img
+                            src="Tutorial13.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Name: This is the name of each country that will appear when you hover over them. We will set
+                        this to column A since that is where our country names are held.
+                    </p>
+
+                    <img
+                            src="Tutorial14.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Label: This is the name that should appear on the map for each country constantly. We will not
+                        be using this.
+                    </p>
+
+                    <img
+                            src="Tutorial15.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Color by: This is asking us for our data to color the countries in reference to. We will enter
+                        B-AJ, as that is each of our columns containing data. Flourish will automatically recognize our
+                        headers as years and allow us to use chronological systems. We do have an AK column as well, but
+                        we are not including it due to it being made up of incomplete data.
+                    </p>
+
+                    <img
+                            src="Tutorial16.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Group: This is a way to draw groupings around certain countries. We will not be using it.
+                    </p>
+
+                    <img
+                            src="Tutorial17.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Info for popups: This allows us to add additional information to the popup that appears when you
+                        hover over a country. We will not be using this.
+                    </p>
+
+                    <img
+                            src="Tutorial18.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        Step 6: Correcting country data
+                    </h3>
+
+                    <p class="text">
+                        One thing to note is that OurWorldInData and the UN use different name schemes for certain
+                        countries; thus our map cannot figure out what all of our data rows actually refers to. We will
+                        be modifying the data in our Regions table that we just uploaded to conform to UN standards.
+                    </p>
+
+                    <p class="text">
+                        Change the following in your Regions table:
+                    </p>
+                    <p class="text">
+                        --1. Bahamas -> The Bahamas
+                    </p>
+                    <p class="text">
+                        --2. Congo -> Republic of the Congo
+                    </p>
+                    <p class="text">
+                        --3. Cote d'Ivoire -> Ivory Coast
+                    </p>
+                    <p class="text">
+                        --4. Curacao -> Curaçao
+                    </p>
+                    <p class="text">
+                        --5. Czechia -> Czech Republic
+                    </p>
+                    <p class="text">
+                        --6. Democratic Republic of Congo -> Democratic Republic of the Congo
+                    </p>
+                    <p class="text">
+                        --7. Gambia -> The Gambia
+                    </p>
+                    <p class="text">
+                        --8. Macao -> Macau
+                    </p>
+                    <p class="text">
+                        --9. Micronesia (country) -> Federated States of Micronesia
+                    </p>
+                    <p class="text">
+                        --10. North Macedonia -> Republic of Macedonia
+                    </p>
+                    <p class="text">
+                        --11. Sao Tome and Principe -> São Tomé and Príncipe
+                    </p>
+                    <p class="text">
+                        --12. United States -> United States of America
+                    </p>
+
+                    <p class="text">
+                        For example, this is what it would look like with the new data for 3, 4, and 5.
+                    </p>
+
+                    <img
+                            src="Tutorial19.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        It should be noted that a few areas on the map will still contain no data: These are all
+                        contested borders, so it is possible that our data/Flourish chose not to include these for
+                        neutrality.
+                    </p>
+                    <p class="text">
+                        --1. Western Sahara. This is a country formed from a portion of Morocco that our dataset appears
+                        to not recognize as a country.
+                    </p>
+                    <p class="text">
+                        --2. Abyei Area, Sudan/South Sudan. This is a large piece of land jointly operated by both Sudan
+                        and South Sudan. The UN designations do not connect it to either country, thus it is blank on
+                        Flourish.
+                    </p>
+                    <p class="text">
+                        --3. Aksai Chin. This is a piece of land that has been subject to border disputes between India
+                        and China. The UN designations do not connect it to either country, thus it is blank on
+                        Flourish.
+                    </p>
+                    <p class="text">
+                        --4. Arunachal Pradesh. This is a piece of land that has been subject to border disputes between
+                        India and China. The UN designations do not connect it to either country, thus it is blank on
+                        Flourish.
+                    </p>
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        Step 7: Adding an animation
+                    </h3>
+
+                    <p class="text">
+                        Return to the Preview tab at the top of the screen and select the Controls tab on the right hand
+                        side.
+                    </p>
+
+                    <img
+                            src="Tutorial20.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        In the Control panel, do the following:
+                    </p>
+                    <p class="text">
+                        --1. Under regions, select the time slider option.
+                    </p>
+                    <p class="text">
+                        --2. Toggle on advanced options next to the time slider.
+                    </p>
+                    <p class="text">
+                        --3. Set the title of the control to “Year”.
+                    </p>
+                    <p class="text">
+                        --4. Set a low time between steps, like 0.25 seconds, since we have a lot of data.
+                    </p>
+                    <p class="text">
+                        --5. And finally, toggle off looping.
+                    </p>
+
+                    <img
+                            src="Tutorial21.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        Step 8: Finishing the visualization
+                    </h3>
+
+                    <p class="text">
+                        First, we will add a header to the display. Go to the Header tab on the right hand side and add
+                        an intuitive title, subtitle, a border, and a small border width like 5 pixels.
+                    </p>
+
+                    <img
+                            src="Tutorial22.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Next, we’ll credit our source. Under footer, we’ll add in an empty source box the following:
+                    </p>
+
+                    <p class="text">
+                        Source name: OurWorldInData - Share of Individuals Using the Internet
+                    </p>
+                    <p class="text">
+                        Source url: https://ourworldindata.org/grapher/share-of-individuals-using-the-internet.zip?v=1&csvType=full&useColumnShortNames=false
+                    </p>
+
+                    <img
+                            src="Tutorial23.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        Under the Accessibility tab on the right hand side, we will leave a short comment about the
+                        functionality of the chart for anyone using a screen reader.
+                    </p>
+
+                    <img
+                            src="Tutorial24.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        And finally, go to the top of your screen and name your chart and either create a Story or
+                        Export it.
+                    </p>
+
+                    <img
+                            src="Tutorial25.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        By the end, your visualization should like what is shown below:
+                    </p>
+
+                    <div class="flourish-embed flourish-map" data-src="visualisation/30914483"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/30914483/thumbnail" width="100%" alt="map visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/30914483"><a href="https://public.flourish.studio/visualisation/30914483/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/30914483/visualisation.json?ref=embed-script</a></div>
+
+                    <p class="text">
+                        I hope you enjoyed! Some additional content will be located below.
+                    </p>
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        Important tip:
+                    </h3>
+
+                    <p class="text">
+                        The most important tip I have regarding doing this process with different countries is in
+                        regards to finding out which countries do not match the map's naming system.
+                    </p>
+
+                    <p class="text">
+                        If you open up your browser's Javascript Console, it will show you every entry from your source
+                        data that did not match up with anything on the map. This allows you to go through your dataset
+                        and correct every name. This is especially helpful for finding smaller countries that are
+                        improperly matched that you wouldn't typically notice.
+                    </p>
+
+                    <p class="text">
+                        You can open this with ctrl + shift + i on Chromium based browsers.
+                    </p>
+
+                    <img
+                            src="ImportantTip.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <hr class="my-3">
+
+                    <h3 class="text-center">
+                        When to use this tool:
+                    </h3>
+
+                    <p class="text">
+                        Flourish appears to be comparable to Tableau in many different ways, acting as a lighter version
+                        available for free and usable in the browser. It is a great alternative and was very nice to
+                        work with.
+                    </p>
+
+                    <p class="text">
+                        The barrier to entry for using Flourish is very low, and there's lots of room for growth.
+                        Systems like Tableau will likely have even more room to grow, but Flourish has the advantage in
+                        being able to introduce people to the system more easily. It's also way less technically-intensive
+                        than working with Javascript-based visualization libraries.
+                    </p>
+
+                    <p class="text">
+                        Is Flourish the best data visualization system in the world? No. Is it great for being browser-based,
+                        free-to-use, and largely configurable? Definitely! I'd recommend trying it out if you're looking
+                        to create great looking visualizations fast and easy.
+                    </p>
+                </header>
+            </div>
+        </div>
+    </section>
+</main>
+</html>
