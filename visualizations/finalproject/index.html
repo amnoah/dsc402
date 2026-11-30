@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Load general metadata into the site. -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Final Project: Historical County Maps</title>
+</head>
+
+<!-- Import our formatting scripts. -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1/dist/js/bootstrap.min.js"></script>
+
+<!-- Bootstrap core CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1/dist/css/bootstrap.min.css" rel="stylesheet"  crossorigin="anonymous">
+
+<!-- Prepare the navigation bar. -->
+<header>
+    <script src="/dsc402/header.js" defer></script>
+    <main-header></main-header>
+</header>
+
+<!-- Prepare the main page. -->
+<main>
+    <section class="py-5 container">
+        <!-- To begin, all of our content at the top will be centered. -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <!-- Add a project name at the top of the page. -->
+                <header class="mb-5">
+                    <h1 class="text-center display-5">Final Project: Historical County Maps</h1>
+
+                    <p></p>
+
+                    <p class="text-center">
+                        Throughout this semester of DSC 402, Reece Gammicchia and I have been working with UMFlint's
+                        Genesee Historical Collections Center (GHCC) to build a custom GIS with newly created data.
+                    </p>
+
+                    <hr class="my-5">
+
+                    <h3 class="text-center">
+                        Project Introduction
+                    </h3>
+
+                    <p class="text-center">
+                        GHCC is a historical institution focused on preserving the history of Genesee County, Michigan.
+                        They're an entirely open access institution that aims to make archival / historic research
+                        easier and more accessible. Both fortunately and unfortunately, they have recently faced a surge
+                        in usage from the community and have been looking for ways to optimize certain aspects of
+                        historical research. Thus, it was perfect timing for Reece and I to approach them.
+                    </p>
+
+                    <p class="text-center">
+                        When we approached the GHCC, they noted that a particularly large issue in historical research
+                        revolves around geography. Cities are constantly evolving, and so it can be hard to tell from
+                        one map to another what things are exactly where. This becomes a major task to deal with as
+                        many historical questions involve determining where things were. This often results in archive
+                        users needing heavy assistance with a variety of map-related requests, possibly taking away
+                        resources from other areas of historical research. Thus, GHCC's request could be summarized as
+                        the following: Can we build a visualization that could help improve the quality and
+                        accessibility of map-based historical location comparisons/analysis?
+                    </p>
+
+                    <hr class="my-5">
+
+                    <h3 class="text-center">
+                        Our Final Product
+                    </h3>
+
+                    <p class="text-center">
+                        Our project focused on creating a custom GIS for GHCC focused on making comparing historical
+                        maps easy. Additionally, we also hoped to create custom datasets out of historical maps -
+                        matching up hand drawn maps to the positions their correspond to in a GIS. In simpler
+                        terminology, we hoped to build a digital map system (like Google Maps) that could be used to
+                        explore historical maps of Genesee County that were previously only accessible via paper copies
+                        or e-books.
+                    </p>
+
+                    <p class="text-center">
+                        Linked below is the system that we designed. We would like to say thank you to UMFlint's Dr.
+                        Anne Jonas for hosting this project. Our data has far exceeded the maximum specifications of
+                        what is allowed on GitHub pages, so we are reliant on her web hosting for this project.
+                    </p>
+
+                    <a href="https://geneseecountymedicalhistory.com/research/countymap"
+                       target="_blank"
+                       rel="noopener"
+                       class="list-group-item list-group-item-action text-center">
+                        <h5 class="mb-1">View the Map on the Genesee County Medical History Project website.</h5>
+                    </a>
+
+                    <hr class="my-5">
+
+                    <h3 class="text-center">
+                        Sourcing/Preparing Data
+                    </h3>
+
+                    <p class="text-center">
+                        When discussing this project with the GHCC, a large point of initial confusion was in regards to
+                        what type of maps should be used in this project. It is incredibly easy to find historical maps,
+                        but many historical maps are not entirely useful. Maps which are provably incorrect or not
+                        well-detailed, for example, are likely not worth the effort to use. Thus, we ended up settling
+                        on targeting maps that were either significant for their age or very highly detailed.
+                    </p>
+
+                    <p class="text-center">
+                        The GHCC pointed us to the Library of Congress to begin searching for maps. We eventually
+                        settled on using the following:
+                    </p>
+
+                    <p class="text">
+                        --> Sanborn Fire Maps. These are a collection of some of the most details historic maps produced
+                        in the U.S.A.'s history. These maps were designed for fire insurance adjusters, who needed to
+                        know information about the size, materials, and distance from infrastructure for every building
+                        in the country to properly set insurance rates. Sanborn map makers were highly experienced in
+                        obtaining extremely accurate measurements, making it so that many of their maps provide a fully
+                        accurate view of how a city may have been laid out. These are now archived by the Library of
+                        Congress and are fully public domain, so we largely used these throughout our project.
+                    </p>
+                    <p class="text">
+                        --> Geil & Jones 1859 Atlas. In 1859, Geil & Jones, topographical engineers from Philadelphia,
+                        were hired by the U.S. government to create highly detailed maps of Genesee County and
+                        Shiawassee County, Michigan. They created maps of the counties themselves and separate maps of
+                        each settlement in the counties, creating highly accurate depictions of where roads, railways,
+                        rivers, and developments were. In the countryside, they even marked the ownership of each
+                        individual property. It should be noted that the location and shape of each marked building is
+                        far from accurate, but it is overall a great representation of how the county looked like so
+                        early on - especially when considering that this was only 4 years after Flint became a city.
+                        Today, this is archived via the Library of Congress as an entirely public domain piece.
+                    </p>
+                    <p class="text">
+                        --> F.W. Beers & Co 1873 Atlas. In 1873, F.W. Beers & Co, a surveyor company from New York, was
+                        hired by the U.S. government to create highly detailed maps of Genesee County, Michigan. This
+                        was very similar to the 1859 atlas in many ways, but it generally retained a higher level of
+                        accuracy. This map was key for capturing many towns which had not yet existed in 1859. Today,
+                        this is archived via the University of Michigan-Ann Arbor as an entirely public domain piece.
+                    </p>
+                    <p class="text">
+                        --> It should be noted that we identified and analyzed more sources as well, including the
+                        E.R. Cookingham (of Caro, Michigan) 1889 Atlas [archived via Library of Congress as public
+                        domain], Homer A. Day (of Flint, Michigan) 1899 Atlas [archived via Library of Congress as
+                        public domain], Geo. A. Ogle & Co (of Chicago, Illinois) 1907 Atlas [archived via
+                        University of Michigan-Ann Arbor as public domain], W.W. Hixson & Co. (of Rockford, Illinois)
+                        1920-1935 Atlas [archived via Michigan State University as public domain], and W.W. Hixson & Co.
+                        (of Rockford, Illinois) 1935-1941 Atlas [archived via Michigan State University as public
+                        domain]. Each of these maps were ultimately rejected for selection due to not including
+                        important information like building locations.
+                    </p>
+
+                    <p class="text-center">
+                        As of writing this, this led to 60 separate maps of settlements being included in our project,
+                        ranging from 1859 to 1934. A full list of what we analyzed and what is included can be accessed
+                        below.
+                    </p>
+
+                    <a href="https://docs.google.com/spreadsheets/d/1pSG1jSBigAxELrpDuinXLRKWfvdwWrV2usqq9S4ay1w/edit?usp=sharing"
+                       target="_blank"
+                       rel="noopener"
+                       class="list-group-item list-group-item-action text-center">
+                        <h5 class="mb-1">Access our map tracker.</h5>
+                    </a>
+
+                    <p class="text-center">
+                        After selection, each map was prepared for use. This was split into 3 main steps:
+                    </p>
+
+                    <p class="text">
+                        1. Division. Maps containing maps of multiple cities were divided into versions containing only
+                        a single city. Shown below is an example of Fenton being selected via the 1859 map.
+                    </p>
+
+                    <img
+                            src="1.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        2. Clean Up. Maps are cropped to only show map content and are manually cleaned of any issues
+                        with the original scan. In the example shown below, edges are cropped and a tear across the page
+                        is edited out. Across this project, we did this process for over 300 pages of maps.
+                    </p>
+
+                    <img
+                            src="2.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        3. Segmentation. As accurate as these maps are, they are not 100% accurate. If laid onto a real
+                        map, they will be significantly different over distances of a certain number of city blocks. So,
+                        we must break apart our maps into smaller sizes than these differences so the distortion is
+                        negligible. Each map varies in distortion as they're hand drawn, so they could need no
+                        segmentation, or many segments. In our worst case scenario, a paper map of Flint in 1873 had
+                        to be broken into 72 segments to retain accuracy. For reference, it took 8 separate pieces of
+                        paper for them to showcase the entirety of Flint, so that was just a single ward. In the case of
+                        Fenton in 1859, it took only 6 segments.
+                    </p>
+
+                    <img
+                            src="3.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <hr class="my-5">
+
+                    <h3 class="text-center">
+                        Creating Map Layers
+                    </h3>
+
+                    <p class="text-center">
+                        After preparing our scanned maps to be ready for use, we need to geospatialize them. For this
+                        project, we chose to use the free and open source software QGIS for this purpose. Specifically,
+                        we used the built-in Georeferencer tool via the Helmert transformation algorithm to accurately
+                        place these raster images onto a map.
+                    </p>
+
+                    <p class="text-center">
+                        This process essentially works by manually selecting the geographical location of certain
+                        positions of scanned maps, adjusting the scanned map accordingly. The Helmert transformation
+                        takes this information and alters the image accordingly to try to get it to match these matched
+                        locations with as little differences as possible. The math behind this process is highly
+                        automated, but it requires us to manually find multiple modern day corresponding locations for
+                        every map we are geospatializing. This was an extremely difficult challenge when working with
+                        ghost towns that no longer exist to any extent. It can take anywhere from 4 to 20 matches to
+                        allow the Helmert transformation to work with minimal offset, so this is a very lengthy process.
+                    </p>
+
+                    <p class="text-center">
+                        Since this project will likely need to be expanded in the future as more historic maps are
+                        found and digitized, we created guides detailing this entire process. They will be linked below.
+                    </p>
+
+                    <a href="https://docs.google.com/document/d/1Er8kYSoZq1cOnuZia18flvG6U4Czp-aXCh1JOTrakB0/edit?usp=sharing"
+                       target="_blank"
+                       rel="noopener"
+                       class="list-group-item list-group-item-action text-center">
+                        <h5 class="mb-1">1. Setting up QGIS</h5>
+                    </a>
+
+                    <a href="https://docs.google.com/document/d/1msm4DxF4ahgs-XUKiAiZ42EvDrdwtJX9uelBMrKWgg0/edit?usp=sharing"
+                       target="_blank"
+                       rel="noopener"
+                       class="list-group-item list-group-item-action text-center">
+                        <h5 class="mb-1">2. Preparing Image Files</h5>
+                    </a>
+
+                    <a href="https://docs.google.com/document/d/1LjEafysZSjfxfDkE0trD0uQfiPa1fa4CHSpgVP_mRAA/edit?usp=sharing"
+                       target="_blank"
+                       rel="noopener"
+                       class="list-group-item list-group-item-action text-center">
+                        <h5 class="mb-1">3. Georeferencing Rasters</h5>
+                    </a>
+
+                    <p class="text-center">
+                        Before continuing to discuss our prototypes, this is an important time to discuss mapping
+                        infrastructure. Maps are essential to how we interact with geographical spaces, and they're
+                        surprisingly complicated tools at the lowest level!
+                    </p>
+
+                    <p class="text-center">
+                        In order to not overwhelm computers by loading an extreme amount of data at once, mapping tools
+                        split data into smaller chunks called "tiles". Tiles are typically only 256x256 pixels or
+                        512x512 pixels, being added together to construct a full screen image. Being such low quality
+                        images, a highly detailed image cannot show a large area. Thus, zoom levels are adopted to
+                        determine the scope and quality of tiles.
+                    </p>
+
+                    <p class="text-center">
+                        A lower zoom level (eg. zoom 1 or zoom 2) indicates that a tile is zoomed out and low quality. A
+                        higher zoom level (eg. zoom 17 or zoom 20) indicates that it is zoomed in and high quality. This
+                        means a single image has to be split into many different images in order to make it viewable at
+                        many different levels. This becomes an issue when considering storage.
+                    </p>
+
+                    <p class="text-center">
+                        When you go from Zoom 1 to Zoom 2, an area represented by 1 tile is now represented by 4 (2
+                        across, 2 tall). This  doubles quality (2x2), but it quadruples storage space (4 tiles). An
+                        image demonstration is shown below:
+                    </p>
+
+                    <img
+                            src="4.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        To handle this, a few main systems have been derived:
+                    </p>
+
+                    <p class="text">
+                        --> ZXY Tiles. This is essentially just a navigable folder system, sorted by (Z)oom, (X) Bucket,
+                        and (Y) Bucket (bucket referring to groups of location. In a broader sense, it's like if we
+                        said anyone in latitude 42.0 - 42.99 belonged to bucket 42. This can be calculated
+                        mathematically as long as we know the desired zoom level and location). This system ends up
+                        being highly inefficient due to relying on typical system traversal/management and holding
+                        hundreds of thousands of tiles. It's hard to create, manage, and transfer, but very easy to
+                        write programs to utilize.
+                    </p>
+
+                    <p class="text">
+                        --> MBTiles. This is essentially a customized SQLite database custom-built to optimize the ZXY
+                        Tiles system. It blends all files into one continuous database file, but can still be very
+                        heavy to use and involves no compression. To use this system, you need to load the database and
+                        have a system built to parse it. Oftentimes, this would essentially just be a server translating
+                        it into a ZXY server for people to use.
+                    </p>
+
+                    <p class="text">
+                        --> PMTiles. This is a file format built from the ground up to optimize serving map tiles. It
+                        stores each tile in a compressed form, and then has a dictionary at the start of the file
+                        explaining how to calculate the location of certain tiles within the larger file. Clients
+                        calculate and request the exact portion of the file they need, retrieving it and de-compressing
+                        it locally and placing it on the map. This is one of the most optimized methods of map serving
+                        for online systems, but it needs specialized tools to handle it. In the end, the server just
+                        needs to be able to distribute the file itself to share maps, not needing a dedicated tile
+                        server - although add-ons exist to open a tile server for compatibility
+                    </p>
+
+                    <p class="text-center">
+                        Given these differences, we chose to go with PMTiles to minimize the requirements on our end. We
+                        noted that this would lower accessibility for third-party developers, but that we could host a
+                        translation layer from PMTiles -> ZXY if needed.
+                    </p>
+
+                    <hr class="my-5">
+
+                    <h3 class="text-center">
+                        Prototyping our Dashboard Design
+                    </h3>
+
+                    <p class="text-center">
+                        One of the immediate things we realized is that we would have to design two distinct highly
+                        important pieces of the GIS dashboard to make this as intuitive as possible: display and
+                        controls.
+                    </p>
+
+                    <p class="text-center">
+                        Unlike certain other data visualization techniques, GIS systems have the distinction of being
+                        fully interactive. They differ from static maps via their ability to change what area is shown
+                        or the content on the map, acting as powerful tools for geospatial analysis. To accomplish this,
+                        though, you need to start by having a method defined to see things on a map. For this, we
+                        derived a couple of prototype ideas:
+                    </p>
+
+                    <p class="text-center">
+                        -- Display Method Prototypes --
+                    </p>
+
+                    <p class="text-center">
+                        This first design would feature two maps at once, which would both at the exact same location.
+                        As you move around the map, their locations would stay synced as well. It would feature a
+                        slider that you could drag across the screen, directly comparing how the space changed over
+                        time.
+                    </p>
+
+                    <img
+                            src="5.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        Our client noted that this sort of system looks great and works really well for standstill
+                        images, but they had concerns regarding its usability for a fully interactive map.
+                    </p>
+
+                    <p class="text-center">
+                        ---
+                    </p>
+                    <p class="text-center">
+                        Our second prototype design features multiple maps laid on top of each other, with an opacity
+                        system allowing you to determine how transparent certain ones are. This would also feature a
+                        very high comparison capability and would act akin to how archival institutions currently
+                        perform map-based research.
+                    </p>
+
+                    <img
+                            src="6.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        Our client noted that this is a very powerful method that is already used in archival practices,
+                        but that it can be very confusing for users who have not yet used similar software.
+                    </p>
+
+                    <p class="text-center">
+                        ---
+                    </p>
+                    <p class="text-center">
+                        In this prototype, two maps would be shown side by side. All movements on them would be
+                        replicated so they would at all times show the exact same location. It would be very similar to
+                        our first design prototype, but instead of overlapping just be separated.
+                    </p>
+
+                    <img
+                            src="7.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        Our client noted that they didn't necessarily see any major benefits of this over the other
+                        systems shown.
+                    </p>
+
+                    <p class="text-center">
+                        ---
+                    </p>
+                    <p class="text-center">
+                        Our final prototype was to have distinct maps. This version would not show multiple maps at the
+                        same time, rather only one. It would require explicit switching between which maps are shown on
+                        the screen.
+                    </p>
+
+                    <img
+                            src="8.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        Our client noted that this is very basic, but that could be a good thing for unfamiliar users.
+                    </p>
+
+                    <p class="text-center">
+                        ---
+                    </p>
+
+                    <p class="text-center">
+                        -- Control Method Prototypes --
+                    </p>
+
+                    <p class="text-center">
+                        One of the first control methods we prototyped was a time-slider system. This is largely
+                        inspired by the time slider present in the Genesee County Medical History Project's facility
+                        location map. Users would select a year on the slider, and the system would automatically
+                        select the closest year maps to be displayed. We designed two variations:
+                    </p>
+
+                    <p class="text">
+                        1. For any display method that displays multiple maps. Separate sliders would control separate
+                        maps in the display.
+                    </p>
+
+                    <img
+                            src="9.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        Our client noted that this could get really confusing for multi-displays and that a higher
+                        level of precision may be needed.
+                    </p>
+
+                    <p class="text">
+                        2. For the display method that only contains one map. A single slider would control the maps
+                        shown on the display.
+                    </p>
+
+                    <img
+                            src="10.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        Our client liked the idea of pairing this with the single display method. It's informative yet
+                        intuitive, helping new users get familiar with the software. She emphasized that we need to
+                        be transparent regarding what maps are shown at any time, though.
+                    </p>
+
+                    <p class="text-center">
+                        ---
+                    </p>
+                    <p class="text-center">
+                        After prototyping that, we tried to come up with more verbose ways of selecting maps. The slider
+                        has the advantage of being very easy to use, but it feels imprecise and you're not always
+                        certain what maps are being shown. Thus, we chose to prototype a checkbox system that would
+                        allow you to manually select everything shown. Again, we prototyped this for multi-selection
+                        and single-selection systems.
+                    </p>
+
+                    <img
+                            src="11.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <img
+                            src="12.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        Our client noted that both could get very quickly overwhelming. She liked how verbose it is for
+                        multi-displays, but it would be a big process for users to decide what they like. She noted it
+                        could be condensed into categories.
+                    </p>
+
+                    <p class="text-center">
+                        ---
+                    </p>
+                    <p class="text-center">
+                        One concern with our previous control design was that it may not be visual enough (as it would
+                        essentially generate into a wall of text), so we hoped to experiment with that with this
+                        prototype. In this control method, you would click a button somewhere on the dashboard
+                        indicating which display you wished to swap out and it would bring you to a selection screen
+                        with a variety of map thumbnails. You could then select which map you're using based off of the
+                        visuals.
+                    </p>
+
+                    <img
+                            src="13.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        Our client didn't necessarily see a major appeal for this design. To act as a thumbnail, these
+                        would be zoomed out and small on the page. That would mean that all their major detail is lost
+                        and they'd be very uninforming to look at. Plus, the big visual appeal of the project is the
+                        map itself - not the selection methods.
+                    </p>
+
+                    <p class="text-center">
+                        ---
+                    </p>
+                    <p class="text-center">
+                        Lastly, our final control design focused entirely on the opacity-based display method that we
+                        designed. It would feature manual re-ordering of layers and the ability to change the opacity
+                        of each layer individually.
+                    </p>
+
+                    <img
+                            src="14.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        Our client really liked this approach. She noted that it is incredibly powerful for power users,
+                        but could still be easily picked up if well designed.
+                    </p>
+
+                    <p class="text-center">
+                        ---
+                    </p>
+
+                    <p class="text-center">
+                        In the end, our client encouraged us to pursue a two design system: Simple and Advanced.
+                    </p>
+
+                    <p class="text">
+                        Simple Mode: This would be the initial mode seen when visiting the GIS. It would focus on making
+                        the GIS easy to use, sacrificing certain power user features. It would have a single display and
+                        a time slider to determine which maps should be shown, crediting the shown maps below.
+                    </p>
+
+                    <p class="text">
+                        Advanced Mode: This would be manually entered on the map. It would feature the opacity-based
+                        multi-display system and the draggable boxes to control it. This would be intended for power
+                        users who need higher capabilities from the map to accomplish their research.
+                    </p>
+
+                    <hr class="my-5">
+
+                    <h3 class="text-center">
+                        Programming our Dashboard
+                    </h3>
+
+                    <p class="text-center">
+                        With our data preparation and planning finished, this is what we currently knew:
+                    </p>
+
+                    <p class="text">
+                        1. For accessibility, this project would be browser-based. This meant developing a webpage via
+                        HTML, JavaScript, and CSS.
+                    </p>
+                    <p class="text">
+                        2. We would need to make this project compliant with both mobile and desktop devices.
+                    </p>
+                    <p class="text">
+                        3. Our map tiles would be stored in the form of raster (image) tiles in the PMTiles format.
+                    </p>
+                    <p class="text">
+                        4. We need some sort of map display tool that supports hot swapping loaded maps, changing
+                        opacity, and layering.
+                    </p>
+                    <p class="text">
+                        5. We need some way to define a dictionary of what maps are included in the system. This would
+                        map metadata like location, year, and filename. This would allow the system to be updated
+                        without anyone needing to access the code itself.
+                    </p>
+
+                    <p class="text-center">
+                        Ultimately, we chose to employ a few important technologies:
+                    </p>
+
+                    <p class="text">
+                        --> We would utilize Leaflet for displaying a map. Leaflet is an open-source JavaScript
+                        library built to handle map rendering. It is very intuitive to use for both developers and
+                        users, and it contains all the features we need for this project. Leaflet addons provide support
+                        for PMTiles and other mapping technologies as well, meaning there's no issues with our chosen
+                        spec.
+                    </p>
+                    <p class="text">
+                        --> For our dictionary, we would use a spreadsheet defining metadata for each file. We could use
+                        a dependency like PapaParse to translate this into a JavaScript map, then dynamically loading
+                        it into our system. Our entire site could be updated with new maps with no one having to touch
+                        the code again.
+                    </p>
+                    <p class="text">
+                        --> We would use the Sortable.js library to handle the draggable system for the advanced mode
+                        layer control. This would make it very intuitive and user friendly.
+                    </p>
+
+                    <p class="text-center">
+                        We designed our dashboard entirely in HTML, JavaScript, and CSS, with JavaScript handling all of
+                        the live data processing. In general, these are the control flows:
+                    </p>
+
+                    <p class="text">
+                        1. Starting the GIS
+                    </p>
+
+                    <img
+                            src="Process1.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        2. Changing the mode
+                    </p>
+
+                    <img
+                            src="Process2.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        3. Interacting with the slider in simple mode
+                    </p>
+
+                    <img
+                            src="Process3.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text">
+                        4. Interacting with elements during advanced mode
+                    </p>
+
+                    <img
+                            src="Process4.png"
+                            class="img-fluid shadow-sm"
+                            style="width: 80%;"
+                            alt="Noah Lutz Photo"
+                    >
+
+                    <p class="text-center">
+                        ---
+                    </p>
+
+                    <p class="text-center">
+                        Ultimately, there's a few things that I'm especially proud of in regards to the development of
+                        this project.
+                    </p>
+
+                    <p class="text">
+                        --1. Everything is based on open source software. I talked to some GIS professors, and the
+                        industry is so reliant on esri-based products that they weren't even aware something like this
+                        was viable anymore.
+                    </p>
+                    <p class="text">
+                        --2. Our cache system works really well. It was designed so maps wouldn't be unnecessarily
+                        unloaded and reloaded (adding burden to the client and server), and it works so well! We could
+                        easily expand this system to include other counties and it would remain performant.
+                    </p>
+                    <p class="text">
+                        --3. Because this entire system works with small, web-focused JavaScript libraries, it runs
+                        really well and it runs on a variety of devices.
+                    </p>
+                    <p class="text">
+                        --4. We discovered some really interesting bugs that we plan on reporting to the appropriate
+                        parties. For example, Leaflet's compatibility system for esri ImageServer (an older alternative
+                        to something like PMTiles. It works by only containing the extreme large, full-quality image
+                        file, and manually rendering smaller images when they're needed. It's a very intensive process
+                        for servers) does not properly handle layer movement, forcing layers to the front whenever
+                        they're interacted with. We bypassed this by placing the esri ImageServer layer onto a pane,
+                        and then moving the order of that pane. Additionally, we found a way to kill entire
+                        Chromium-based browser threads using an improper type cast in a Leaflet property. This was
+                        particularly interesting due to the way it crashed everything - freezing the entire browser,
+                        including the controls at the top of the screen.
+                    </p>
+                    <p class="text">
+                        --5. Our system handles race conditions fairly well by waiting for any async process to complete
+                        before it begins another. This may cause delays for users with high latency, but that's better
+                        than a crash.
+                    </p>
+                    <p class="text">
+                        --6. We discovered a seemingly undocumented method to have Leaflet zoom in past maps supported
+                        limits (lossy) - by manually defining maxZoom on layers and the map as a whole separately.
+                    </p>
+
+                    <hr class="my-5">
+
+                    <h3 class="text-center">
+                        Generative AI Statement
+                    </h3>
+
+                    <p class="text-center">
+                        No AI was used in the processes of collecting data, processing data, planning, interacting with
+                        our client, or creating prototypes. The only instances of AI usage in our project were for
+                        cosmetic purposes while programming our dashboard. Starting at line 206 in our source code
+                        file "countymap.js", generative AI was prompted to help us dynamically generate HTML elements
+                        in our advanced dashboard mode. Around 100 lines were generated total - we do not still have our
+                        exact original prompts, unfortunately - and not all were retained in our final version. This
+                        code was reviewed, altered, and commented by us. We entirely understand what is happening in
+                        this segment of code and used AI due to continuous issues regarding dynamic generation methods
+                        that we hand-developed.
+                    </p>
+
+                    <p class="text-center">
+                        It should be noted that our client approved this usage of AI on the basis of it not being
+                        something directly interacting with the data and the assistance being used for software
+                        development related to cosmetics rather than visualization.
+                    </p>
+                </header>
+            </div>
+        </div>
+    </section>
+</main>
+</html>
